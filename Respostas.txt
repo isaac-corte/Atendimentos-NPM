@@ -1,0 +1,147 @@
+================================
+01. Preparando o projeto Node.js
+Para que você acha que serve esse arquivo?
+R: como o nome é auto-explicativo package é como se 
+fosse um pacote, acho que serve para gerenciar arquivos
+
+Qual é o nome do projeto?
+R:"sistema-atendimentos-npm"
+
+Onde aparece a versão do projeto?
+R: em version:  "version": "1.0.0" dentro de chaves
+
+O que significa ter um projeto “gerenciado pelo npm”?
+R: ele usa o npm como sistema para genrenciar as bibliotecas 
+e automatizar tarefas 
+
+================================
+02. Instalando um módulo externo
+O que apareceu de novo?
+R: muito mais arquivos e algumas pastas 
+
+O que é a pasta node_modules?
+R: a pasta que guarda modulos do node.js
+
+O que é o arquivo package-lock.json?
+R: é um arquvio que faz com que trave em versões exatas, fazendo
+com que o usuário use uma versão especifica que foi escolhida.
+
+O package.json foi alterado?
+R: sim, na parte "dependencies" foi adicionado o arquivo minimist
+junto com sua versão
+
+Onde aparece o nome minimist?
+R: dentro da pasta "node_modules"
+
+====================================
+03. Descobrindo o que o minimist faz 
+O que apareceu dentro do objeto?
+R: as flags viraram propriedades do objeto e também existe a propriedade 
+"_" para argumentos sem nome
+
+O que aconteceu com --cliente?
+R: virou uma propriedade chamada cliente com seu valor
+
+O que aconteceu com --servico?
+R: virou uma propriedade chamada servico com seu valor também
+
+Por que usamos process.argv.slice(2)?
+R: para ignorar os dois primeiros elementos que não são argumentos do usuário
+
+O que aconteceria se usássemos apenas process.argv?
+R: o objeto adicionaria informações desnecessárias, como o caminho do Node 
+e do arquivo, podendo atrapalhar o resultado
+
+================================
+04. Testando valores com espaços
+O serviço apareceu completo?
+R: sim, como um unico valor
+
+Por que usamos aspas?
+R: para garantir que o valor com espaços seja interpretado como um só argumento
+
+O que aconteceria se escrevêssemos sem aspas?
+R: o valor seria dividido em varias partes separadas
+
+Comparação dos resultados:
+com aspas: o serviço é interpretado corretamente como uma unica informação.
+sem aspas: cada palavra é tratada como um argumento separado, mudando o resultado.
+
+=============================
+05. Usando os dados recebidos
+De onde vieram os valores de cliente e servico?
+R: do próprio codigo "execute": node app.js --cliente Bruno --servico "Manutenção de impressora"
+
+Esses dados estavam escritos diretamente no código?
+R: não, não estavam. o noje.js escreveu pelo comando usado no terminal
+
+Qual a vantagem de receber informações pelo terminal?
+R: fácil acesso, fácil de enxergar e muito prático
+
+===================================
+06. Juntando minimist com fs e path
+O arquivo foi criado?
+R: Sim
+
+O atendimento foi salvo?
+R: SIm
+
+O conteúdo veio do código ou do terminal?
+R: o conteudo veio do terminal
+
+Qual método foi usado para não apagar os registros anteriores?
+R: foi criado uma pasta nova separada
+
+===================================
+07. Registrando vários atendimentos
+Os registros anteriores foram mantidos?
+R: Sim, porque só foi adicionado e nada alterado
+
+Cada atendimento ficou em uma nova linha?
+R: Sim
+
+O sistema já funciona como um pequeno histórico?
+R: SIm
+
+===================================
+08. Criando a pasta automaticamente
+A pasta foi criada automaticamente?
+R: Sim, pelo código do JavaScript
+
+Qual comando verificou se a pasta existia?
+R: " if (!fs.existsSync(caminhoPasta)) "
+
+Qual comando criou a pasta?
+R: " {fs.mkdirSync(caminhoPasta);} "
+
+Por que isso deixa o sistema mais seguro?
+R: evita erros quando for salvar o arquivo em um diretório que não existe,
+garantindo que o codigo funcione corretamente
+
+====================================
+09. Exibindo o histórico após salvar
+O programa salvou e leu o arquivo?
+R: Sim
+
+O histórico apareceu no terminal?
+R: Sim, por causa do console.log
+
+Qual parte do código salva?
+R: " fs.appendFileSync(caminhoArquivo, registro) "
+
+Qual parte do código lê?
+R: " const historico = fs.readFileSync(caminhoArquivo, 'utf-8'); " 
+
+================================
+10. Validando dados obrigatórios
+O que acontece quando falta o cliente?
+R:
+
+O que acontece quando falta o serviço?
+R:
+
+Para que serve process.exit()?
+R:
+
+Por que sistemas reais precisam validar dados?
+R:
